@@ -442,6 +442,14 @@ footer a:hover { color: #fff; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.5); cursor: default; }
 .lightbox .lb-close { position: absolute; top: 12px; right: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 .lightbox .lb-close:hover { background: var(--gold); }
+.lightbox img { cursor: zoom-in; touch-action: pinch-zoom; }
+.lightbox.zoomed { display: block; overflow: auto; padding: 56px 0 24px; cursor: default; -webkit-overflow-scrolling: touch; }
+.lightbox.zoomed img { max-width: none; max-height: none; cursor: zoom-out; display: block; margin: 0 auto; }
+.lightbox .lb-open { position: absolute; top: 14px; left: 14px; z-index: 2; color: #fff; font: 700 13px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; background: rgba(255,255,255,.12); padding: 12px 14px; border-radius: 22px; }
+.lightbox .lb-open:hover { background: var(--gold); color: var(--navy); }
+.lightbox .lb-hint { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.7); font: 500 12px/1.2 Inter, sans-serif; pointer-events: none; }
+.lightbox.zoomed .lb-close, .lightbox.zoomed .lb-open { position: fixed; }
+.lightbox.zoomed .lb-hint { display: none; }
 .vid-empty { color: var(--muted); font-size: 16px; }
 .vid-empty[hidden] { display: none; }
 .vid-empty a { color: var(--navy); font-weight: 600; }
@@ -1710,12 +1718,24 @@ footer a:hover { color: #fff; }
   if (start === 'en') set('en'); else set('es');
 })();
 </script>
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Afiche"><button class="lb-close" type="button" aria-label="Cerrar">×</button><img alt=""></div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Afiche"><a class="lb-open" href="#" target="_blank" rel="noopener" data-en="Open image">Abrir imagen</a><button class="lb-close" type="button" aria-label="Cerrar">×</button><img alt=""><span class="lb-hint" data-en="Tap the image to zoom">Tocá la imagen para ampliar</span></div>
 <script>
 (function () {
   var lb = document.getElementById('lightbox'), im = lb.querySelector('img');
   var zoom = '<span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span>';
-  function close() { lb.hidden = true; im.removeAttribute('src'); document.body.style.overflow = ''; }
+  var lbOpen = lb.querySelector('.lb-open');
+  function unzoom() { lb.classList.remove('zoomed'); im.style.width = ''; }
+  function close() { lb.hidden = true; unzoom(); im.removeAttribute('src'); document.body.style.overflow = ''; }
+  new MutationObserver(function () { if (im.getAttribute('src')) lbOpen.href = im.getAttribute('src'); }).observe(im, { attributes: true, attributeFilter: ['src'] });
+  im.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (lb.classList.contains('zoomed')) { unzoom(); return; }
+    var r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    var w = Math.min(im.naturalWidth || 2000, Math.max(lb.clientWidth * 2.2, r.width * 2));
+    lb.classList.add('zoomed'); im.style.width = w + 'px';
+    var h = w * (im.naturalHeight / im.naturalWidth || 1.4);
+    lb.scrollLeft = fx * w - lb.clientWidth / 2; lb.scrollTop = 56 + fy * h - lb.clientHeight / 2;
+  });
   document.querySelectorAll('.sale .img').forEach(function (d) {
     var full = d.getAttribute('data-full'); if (!full) return; var m = [0, full];
     var title = d.closest('.sale').querySelector('h3');
@@ -1729,7 +1749,7 @@ footer a:hover { color: #fff; }
   document.querySelectorAll('a.lb-link').forEach(function (l) {
     l.addEventListener('click', function (e) { e.preventDefault(); im.src = l.getAttribute('href'); im.alt = l.textContent.trim(); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); });
   });
-  lb.addEventListener('click', function (e) { if (e.target !== im) close(); });
+  lb.addEventListener('click', function (e) { if (e.target === im || e.target === lbOpen) return; if (lb.classList.contains('zoomed') && e.target === lb) return; close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
 })();
 </script>
