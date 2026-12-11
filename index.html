@@ -1882,11 +1882,11 @@ footer a:hover { color: #fff; }
   sec.querySelectorAll('a.video').forEach(function (v) {
     var lote = (v.querySelector('.thumb span') || {}).textContent || '', n = (v.querySelector('b') || {}).textContent || '';
     var num = (lote.match(/\d+/) || [''])[0], box = document.createElement('span'); box.className = 'vbtns';
+    if (pdf && num) box.appendChild(btn('doc', DOC + '<span data-en="Pedigree">Pedigree</span>', pdf.replace('{nn}', (num.length < 2 ? '0' : '') + num)));
     if (abierta) {
       var msg = 'Hola, quiero pre-ofertar por el ' + lote + ' - ' + n + ' (' + nom.replace('&amp;', '&') + ', ' + d[2] + '/' + d[1] + ').\nMi oferta: USD ';
       box.appendChild(btn('pw', WA + '<span data-en="Pre-bid">Pre-ofertar</span>', 'https://wa.me/59898041108?text=' + encodeURIComponent(msg)));
     }
-    if (pdf && num) box.appendChild(btn('doc', DOC + '<span data-en="Pedigree">Pedigree</span>', pdf.replace('{nn}', (num.length < 2 ? '0' : '') + num)));
     if (box.children.length) v.appendChild(box);
   });
 })();
