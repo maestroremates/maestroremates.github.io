@@ -146,6 +146,13 @@ section { padding: 80px 0; }
 .sale .links { display: flex; border-top: 1px solid var(--line); }
 .sale .links a { flex: 1; text-align: center; padding: 14px 8px; text-decoration: none; font: 600 12px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); border-left: 1px solid var(--line); }
 .sale .links a:first-child { border-left: 0; }
+.sale .links a.pre { background: var(--gold); color: var(--navy); }
+.sale .links a.pre:hover { background: var(--navy); color: #fff; }
+.video .pof { align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 4px; background: var(--gold); color: var(--navy); font: 700 11px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.video .pof:hover { background: var(--navy); color: #fff; }
+.video .pof svg { width: 14px; height: 14px; fill: currentColor; }
+@media (max-width: 700px) { .video .pof { grid-column: 2; justify-self: start; margin-top: 6px; padding: 6px 10px; font-size: 10.5px; } }
+
 .sale .links a:hover { background: var(--navy); color: #fff; }
 .note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 
@@ -699,9 +706,9 @@ footer a:hover { color: #fff; }
           <span class="tag">Virtual</span>
           <h3>Stud &amp; Haras Phillipson</h3>
           <p class="cat">Ejemplares en Training y Yeguas Madre</p>
-          <ul class="det"><li>Miércoles 16 de diciembre · 19:00 h</li><li>Transmisión: DIRECTV (Canal 644) y Charrúa TV</li></ul>
+          <ul class="det"><li>Miércoles 16 de diciembre · 19:00 h</li><li>Transmisión: DIRECTV (Canal 644) y Charrúa TV</li><li>Pre-oferta: desde el viernes 11 de diciembre</li></ul>
         </div>
-        <div class="links"><a href="catalogos/phillipson-2026-12-16.pdf?v=4" target="_blank" rel="noopener">Catálogo</a><a href="#videos">Videos</a><a href="https://wa.me/59898041108?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20remate%20de%20Stud%20%26%20Haras%20Phillipson%20del%2016%20de%20diciembre.">Consultas</a></div>
+        <div class="links"><a href="catalogos/phillipson-2026-12-16.pdf?v=4" target="_blank" rel="noopener">Catálogo</a><a href="#videos">Videos</a><a class="pre" href="https://wa.me/59898041108?text=Hola%2C%20quiero%20pre-ofertar%20en%20el%20remate%20de%20Stud%20%26%20Haras%20Phillipson%20del%2016%20de%20diciembre." target="_blank" rel="noopener" data-en="Pre-bid">Pre-oferta</a><a href="https://wa.me/59898041108?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20remate%20de%20Stud%20%26%20Haras%20Phillipson%20del%2016%20de%20diciembre.">Consultas</a></div>
       </article>
     </div>
   </div>
@@ -1853,6 +1860,22 @@ footer a:hover { color: #fff; }
     menu.style.left = (left + window.scrollX) + 'px'; menu.style.top = (r.bottom + 6 + window.scrollY) + 'px';
   }, true);
   menu.addEventListener('click', function (ev) { if (ev.target.closest('a')) menu.classList.remove('open'); });
+})();
+</script>
+<script>
+(function () {
+  var sec = document.getElementById('proximos-videos'); if (!sec) return;
+  var f = sec.getAttribute('data-fecha'); if (!f || new Date() > new Date(f + 'T19:00:00-03:00')) return;
+  var nom = sec.getAttribute('data-nombre') || '', d = f.split('-');
+  var WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+  sec.querySelectorAll('a.video').forEach(function (v) {
+    var lote = (v.querySelector('.thumb span') || {}).textContent || '', n = (v.querySelector('b') || {}).textContent || '';
+    var msg = 'Hola, quiero pre-ofertar por el ' + lote + ' - ' + n + ' (' + nom.replace('&amp;', '&') + ', ' + d[2] + '/' + d[1] + ').\nMi oferta: USD ';
+    var b = document.createElement('span'); b.className = 'pof'; b.setAttribute('role', 'link');
+    b.innerHTML = WA + '<span data-en="Pre-bid">Pre-ofertar</span>';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open('https://wa.me/59898041108?text=' + encodeURIComponent(msg), '_blank', 'noopener'); });
+    v.appendChild(b);
+  });
 })();
 </script>
 </body>
