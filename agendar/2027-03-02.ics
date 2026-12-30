@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Maestro Remates//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-03-02-6RemateMixtoSelecto@maestroremates.com
+DTSTAMP:20261230T213500Z
+DTSTART:20270302T220000Z
+DTEND:20270303T010000Z
+SUMMARY:6º Remate Mixto Selecto – Maestro Remates
+DESCRIPTION:Ejemplares en Training, Yearlings, Destetes y Yeguas Madre\nTransmisión en vivo: https://www.maestroremates.com/#en-vivo\nConsultas: https://wa.me/59898041108
+URL:https://www.maestroremates.com/#remates
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:6º Remate Mixto Selecto – Maestro Remates
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:6º Remate Mixto Selecto – Maestro Remates
+END:VALARM
+END:VEVENT
+END:VCALENDAR
