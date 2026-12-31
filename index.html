@@ -424,6 +424,34 @@ footer a:hover { color: #fff; }
 .links a.live-link { background: #c62828; color: #fff !important; flex: 1 1 100%; padding: 15px 4px; }
 .links a.live-link::before { content: "● "; }
 /* VENTANA EN VIVO */
+/* RAMÍREZ 2027 (sección especial; se oculta sola después del 6/1/2027) */
+.gp-sec { background: #091730; color: #fff; padding: 46px 0 50px; scroll-margin-top: 70px; }
+.gp-sec[hidden] { display: none; }
+.gp-sec .gp-top { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+.gp-sec .gp-kick { font: 700 12px/1 var(--head); letter-spacing: .18em; text-transform: uppercase; color: #c2a05a; margin: 0 0 10px; }
+.gp-sec h2 { font: 800 clamp(28px, 4vw, 44px)/1.05 var(--head); text-transform: uppercase; letter-spacing: .03em; color: #fff; margin: 0; }
+.gp-sec h2::after { content: ""; display: block; width: 56px; height: 3px; background: #c2a05a; margin-top: 14px; }
+.gp-sec .gp-sub { margin: 12px 0 0; color: rgba(255,255,255,.75); font-size: 16px; }
+.gp-sec .gp-races { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gp-sec .gp-race { border: 1px solid rgba(194,160,90,.45); padding: 16px 16px 14px; background: rgba(255,255,255,.03); }
+.gp-sec .gp-race .t { font: 800 26px/1 var(--head); color: #c2a05a; }
+.gp-sec .gp-race .n { font: 600 12px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 8px 0 10px; display: flex; justify-content: space-between; }
+.gp-sec .gp-race .n b { color: #091730; background: #c2a05a; padding: 3px 6px; letter-spacing: .06em; }
+.gp-sec .gp-race h3 { font: 700 17px/1.2 var(--head); color: #fff; margin: 0 0 6px; }
+.gp-sec .gp-race p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
+.gp-sec .gp-br { display: none; }
+.gp-sec .gp-race.main { border-color: #c2a05a; background: rgba(194,160,90,.12); }
+.gp-sec .gp-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.gp-sec .gp-live { margin-bottom: 26px; }
+.gp-sec .gp-live[hidden] { display: none; }
+.gp-sec .gp-live .lp-frame { position: relative; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
+.gp-sec .gp-live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gp-sec .gp-live .gp-livehead { max-width: 960px; margin: 0 auto 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gp-sec .gp-live .gp-livehead strong { font: 700 13px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; background: #c62828; padding: 7px 10px; display: inline-flex; align-items: center; gap: 7px; }
+.gp-sec .gp-live .gp-note { max-width: 960px; margin: 10px auto 0; text-align: center; color: rgba(255,255,255,.7); font-size: 14px; }
+.gp-sec .gp-live .gp-note a { color: #c2a05a; }
+@media (max-width: 900px) { .gp-sec .gp-races { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .gp-sec .gp-br { display: inline; } .gp-sec { padding: 32px 0 36px; } .gp-sec .gp-races { grid-template-columns: 1fr 1fr; gap: 10px; } .gp-sec .gp-race { padding: 12px; } .gp-sec .gp-race .t { font-size: 22px; } .gp-sec .gp-race h3 { font-size: 15px; } }
 .live-player { background: #091730; padding: 28px 0 34px; }
 .live-player[hidden] { display: none; }
 #en-vivo { scroll-margin-top: 70px; }
@@ -680,6 +708,55 @@ footer a:hover { color: #fff; }
     </div>
   </div>
 </section>
+
+<!-- RAMÍREZ 2027: sección especial. data-vivo = link de YouTube de la transmisión (cargarlo el día) -->
+<section id="ramirez" class="gp-sec" data-fecha="2027-01-06" data-desde="11:30" data-vivo=""><div class="wrap">
+  <div class="gp-live" hidden>
+    <div class="gp-livehead"><strong><span class="live-dot" aria-hidden="true"></span><span data-en="Live now">En vivo</span></strong></div>
+    <div class="lp-frame"><iframe title="Ramírez 2027 en vivo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="gp-note"><span data-en="Not loading?">¿No carga?</span> <a class="gp-yt" href="#" target="_blank" rel="noopener" data-en="Watch it on YouTube">Miralo en YouTube</a></p>
+  </div>
+  <div class="gp-top">
+    <div>
+      <p class="gp-kick" data-en="Wednesday 6 January · Maroñas">Miércoles 6 de enero · Maroñas</p>
+      <h2 data-en="Ramírez Day 2027">Ramírez 2027</h2>
+      <p class="gp-sub" data-en="Watch it live here, on our website. Race times are Uruguay time.">Miralo en vivo acá, en nuestra página. Horarios de Uruguay.</p>
+    </div>
+  </div>
+  <div class="gp-races">
+    <div class="gp-race"><div class="t">17:15</div><div class="n"><span data-en="Race 12">12ª Carrera</span><b>G3</b></div><h3>GP Pedro Piñeyrúa</h3><p data-en="1,600 m · dirt">1.600 m · arena</p></div>
+    <div class="gp-race"><div class="t">18:25</div><div class="n"><span data-en="Race 14">14ª Carrera</span><b>G1</b></div><h3>GP Ciudad de Montevideo</h3><p data-en="2,000 m · dirt · fillies and mares">2.000 m · arena · yeguas</p></div>
+    <div class="gp-race main"><div class="t">20:40</div><div class="n"><span data-en="Race 18">18ª Carrera</span><b>G1</b></div><h3>GP José Pedro<br class="gp-br"> Ramírez</h3><p data-en="2,400 m · dirt">2.400 m · arena</p></div>
+    <div class="gp-race"><div class="t">21:55</div><div class="n"><span data-en="Race 20">20ª Carrera</span><b>G3</b></div><h3>GP Maroñas</h3><p data-en="1,200 m · dirt">1.200 m · arena</p></div>
+  </div>
+  <div class="gp-actions"><a class="btn btn-gold gp-prog" href="programas/ramirez-2027.pdf" data-href-en="programas/ramirez-day-2027.pdf" target="_blank" rel="noopener" data-en="See the race card">Ver programa</a></div>
+</div></section>
+<script>
+(function () {
+  var s = document.getElementById('ramirez'); if (!s) return;
+  var f = s.getAttribute('data-fecha');
+  if (new Date() > new Date(f + 'T23:59:59-03:00')) { s.remove(); return; }
+  var prog = s.querySelector('.gp-prog'), es = prog.getAttribute('href');
+  prog.addEventListener('click', function () { prog.href = document.documentElement.lang === 'en' ? prog.getAttribute('data-href-en') : es; });
+  var url = s.getAttribute('data-vivo');
+  var ini = new Date(f + 'T' + (s.getAttribute('data-desde') || '00:00') + ':00-03:00');
+  var box = s.querySelector('.gp-live'), ifr = box.querySelector('iframe');
+  var vid = url && (url.match(/[?&]v=([\w-]{11})/) || url.match(/youtu\.be\/([\w-]{11})/) || url.match(/\/live\/([\w-]{11})/) || [])[1];
+  function check() {
+    var a = new Date(), hoy = a >= new Date(f + 'T00:00:00-03:00');
+    if (hoy && !document.querySelector('.sale[data-fecha="' + f + '"]')) {
+      var bar = document.getElementById('live-bar'), tx = document.getElementById('live-txt');
+      if (bar && tx) { tx.textContent = '· Ramírez 2027 · Maroñas'; bar.hidden = false; bar.querySelectorAll('a.lb-on').forEach(function (e) { e.setAttribute('href', '#ramirez'); e.hidden = !(vid && a >= ini && document.getElementById('home').hidden); }); }
+    }
+    if (vid && a >= ini && box.hidden) {
+      box.hidden = false; box.querySelector('.gp-yt').href = url;
+      var hero = document.getElementById('inicio'); if (hero) hero.parentNode.insertBefore(s, hero);
+      ifr.src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=1&rel=0&playsinline=1';
+    }
+  }
+  check(); setInterval(check, 30000); window.addEventListener('hashchange', function () { setTimeout(check, 0); });
+})();
+</script>
 
 <section id="remates">
   <div class="wrap">
