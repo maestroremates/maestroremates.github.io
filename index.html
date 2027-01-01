@@ -1816,21 +1816,21 @@ footer a:hover { color: #fff; }
     t = t.replace(/^LOTE /, 'LOT ').replace(/^por /, 'by ').replace(/^(.+) y (.+)$/, function (m, a, b) { return /·/.test(m) ? m : a + ' – ' + b; });
     return t.replace(/[A-Za-zÁ-ú]+/g, function (w) { return W[w] || w; });
   }
-  function set(lang) {
+  function set(lang, noSave) {
     document.documentElement.lang = lang;
     els.forEach(function (el) { var es = el.dataset.es; el.innerHTML = lang === 'en' && T[es] ? T[es] : es; });
     vids.forEach(function (el) { el.innerHTML = lang === 'en' ? vidEn(el.dataset.es) : el.dataset.es; });
     dual.forEach(function (el) { el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.dataset.es; });
     prices.forEach(function (el) { if (el.hasAttribute('data-en')) return; el.textContent = lang === 'en' ? el.dataset.es.replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : el.dataset.es; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
-    try { localStorage.setItem('mr-lang', lang); } catch (e) {}
+    if (!noSave) { try { localStorage.setItem('mr-lang', lang); } catch (e) {} }
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang); }); });
   var saved = null; try { saved = localStorage.getItem('mr-lang'); } catch (e) {}
   var bot = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|whatsapp|lighthouse/i.test(navigator.userAgent || '');
   var q = (location.search.match(/[?&]lang=(es|en)\b/) || [])[1];
   var start = q || saved || (bot ? 'es' : ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
-  if (start === 'en') set('en'); else set('es');
+  set(start === 'en' ? 'en' : 'es', !!q);
 })();
 </script>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Afiche"><a class="lb-open" href="#" target="_blank" rel="noopener" data-en="Open image">Abrir imagen</a><button class="lb-close" type="button" aria-label="Cerrar">×</button><img alt=""><span class="lb-hint" data-en="Tap the image to zoom">Tocá la imagen para ampliar</span></div>
