@@ -873,11 +873,11 @@ footer a:hover { color: #fff; }
     <div>
       <div class="sec-title" id="contacto"><h2>Contacto</h2></div>
       <dl class="contact-list">
-        <div><dt class="caps">Contacto</dt><dd>Facundo Maestro</dd></div>
+        <div><dt class="caps" data-en="Name">Contacto</dt><dd>Facundo Maestro</dd></div>
         <div><dt class="caps">WhatsApp</dt><dd><a href="https://wa.me/59898041108" style="text-decoration:none">+598 98 041 108</a></dd></div>
         <div><dt class="caps">Correo</dt><dd><a href="mailto:maestroremates@gmail.com" style="text-decoration:none">maestroremates@gmail.com</a></dd></div>
       </dl>
-      <a class="btn btn-gold" href="https://wa.me/59898041108?text=Hola%2C%20quiero%20hacer%20una%20consulta." style="margin-top:28px">Escribinos por WhatsApp</a>
+      <a class="btn btn-gold" href="https://wa.me/59898041108?text=Hola%2C%20quiero%20hacer%20una%20consulta." style="margin-top:28px" data-en="Message us on WhatsApp">Escribinos por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1495,7 +1495,8 @@ footer a:hover { color: #fff; }
       var ph = document.createElement('div'); ph.className = 'vid-soon';
       ph.innerHTML = '<div class="vs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><div class="vs-tx"><b></b><p></p></div>';
       ph.querySelector('b').textContent = proxName ? 'Próximamente, los videos del ' + proxName : 'Próximamente, los videos del próximo remate';
-      ph.querySelector('b').setAttribute('data-en', proxName ? 'Coming soon: videos for ' + proxName : 'Coming soon: videos for the next sale');
+      var proxEn = proxName.replace(/^(\d+)º Remate Mixto Selecto/, function (m, n) { var s = {1:'st',2:'nd',3:'rd'}[n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'; return 'the ' + n + s + ' Select Mixed Sale'; });
+      ph.querySelector('b').setAttribute('data-en', proxName ? 'Coming soon: videos for ' + proxEn : 'Coming soon: videos for the next sale');
       ph.querySelector('p').textContent = 'Cada lote, uno por uno, unos días antes del remate.';
       ph.querySelector('p').setAttribute('data-en', 'Every lot, one by one, a few days before the sale.');
       sec.querySelector('.wrap').appendChild(ph);
