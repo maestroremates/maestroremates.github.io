@@ -1828,7 +1828,8 @@ footer a:hover { color: #fff; }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang); }); });
   var saved = null; try { saved = localStorage.getItem('mr-lang'); } catch (e) {}
   var bot = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|whatsapp|lighthouse/i.test(navigator.userAgent || '');
-  var start = saved || (bot ? 'es' : ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
+  var q = (location.search.match(/[?&]lang=(es|en)\b/) || [])[1];
+  var start = q || saved || (bot ? 'es' : ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
   if (start === 'en') set('en'); else set('es');
 })();
 </script>
